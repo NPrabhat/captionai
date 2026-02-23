@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DesiCaption AI - Free Instagram Captions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🇮🇳 DesiCaption AI</h1>
+        <p>Get viral Instagram captions in seconds - Free!</p>
+        
+        <div class="input-section">
+            <textarea id="postTopic" placeholder="What's your post about? (Example: 'Morning chai with view', 'Gym selfie', 'Diwali celebration')"></textarea>
+            
+            <select id="vibe">
+                <option value="funny">😂 Funny/Meme Style</option>
+                <option value="motivational">💪 Motivational</option>
+                <option value="romantic">❤️ Romantic/Couple</option>
+                <option value="savage">🔥 Savage/Attitude</option>
+                <option value="traditional">🙏 Traditional/Festive</option>
+            </select>
+            
+            <label>
+                <input type="checkbox" id="hinglish"> Add Hinglish style
+            </label>
+            
+            <button id="generateBtn">✨ Generate Caption</button>
+        </div>
+        
+        <div id="loading" style="display:none;">
+            <p>🤖 AI is cooking your caption...</p>
+        </div>
+        
+        <div id="result" style="display:none;">
+            <h3>Your Caption:</h3>
+            <div id="caption"></div>
+            <button id="copyBtn">📋 Copy Caption</button>
+            <p class="limit">Free: 3 captions/day | <a href="#pricing">Get Unlimited for ₹99/month</a></p>
+        </div>
+        
+        <div id="pricing">
+            <h2>💎 Go Premium</h2>
+            <div class="price-box">
+                <h3>₹99/month</h3>
+                <ul>
+                    <li>✅ Unlimited captions</li>
+                    <li>✅ 10 caption variations at once</li>
+                    <li>✅ Hashtag suggestions</li>
+                    <li>✅ Best posting time advice</li>
+                </ul>
+                <button id="payBtn">Buy Now ₹99</button>
+            </div>
+        </div>
+    </div>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
