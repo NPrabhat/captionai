@@ -1,4 +1,4 @@
-// REPLACE THIS with your NEW Groq API keykey
+// REPLACE THIS with your NEW Groq API key
 const GROQ_API_KEY = window.GROQ_API_KEY || "";
 
 let dailyCount = parseInt(localStorage.getItem('captionCount') || '0');
@@ -43,25 +43,44 @@ Generate 1 perfect Instagram caption with:
 
 Make it sound natural, not robotic. Sound like a real Indian person talks.`;
 
-        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${GROQ_API_KEY}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                model: 'llama-3.1-8b-instant',
-                messages: [{
-                    role: 'user',
-                    content: prompt
-                }],
-                temperature: 0.9,
-                max_tokens: 200
-            })
-        });
-        
-        const data = await response.json();
-        const caption = data.choices[0].message.content;
+        let caption;
+
+        // Check if running locally or on live site
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            // LOCAL: Use direct API call with key from config.js
+            const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${GROQ_API_KEY}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    model: 'llama-3.1-8b-instant',
+                    messages: [{ role: 'user', content: prompt }],
+                    temperature: 0.9,
+                    max_tokens: 200
+                })
+            });
+            const data = await response.json();
+            caption = data.choices[0].message.content;
+        } else {
+            // LIVE SITE: Use serverless function
+            const response = await fetch('/api/groq', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ prompt })
+            });
+            
+            const data = await response.json();
+            
+            if (data.error) {
+                throw new Error(data.error);
+            }
+            
+            caption = data.caption;
+        }
         
         document.getElementById('caption').textContent = caption;
         document.getElementById('loading').style.display = 'none';
@@ -72,7 +91,8 @@ Make it sound natural, not robotic. Sound like a real Indian person talks.`;
         localStorage.setItem('captionCount', dailyCount);
         
     } catch (error) {
-        alert('Error! Check your API key or internet connection');
+        console.error('Error:', error);
+        alert('Error generating caption! Please try again.');
         document.getElementById('loading').style.display = 'none';
     }
 });
